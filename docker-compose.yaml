@@ -1,0 +1,22 @@
+services:
+  books-db:
+    image: postgres:15-alpine
+    container_name: books-db
+    environment:
+      POSTGRES_DB: books
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  weblibrary:
+    build: .
+    container_name: weblibrary
+    depends_on:
+      - books-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://books-db:5432/books
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    ports:
+      - "8080:8080"
